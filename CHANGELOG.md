@@ -4,6 +4,13 @@ Todos los cambios importantes de este proyecto se documentan aquí.
 
 ## [Unreleased]
 
+## [1.1.1] - 2026-12-23
+### Changed
+- El lockfile de pnpm (`pnpm-lock.yaml`) ahora se versiona y CI instala con `--frozen-lockfile`, logrando una resolución de dependencias reproducible.
+
+### Fixed
+- Problemas de fin de línea (CRLF) y de formato del código fuente que hacían fallar las comprobaciones de CI.
+
 ## [1.1.0] - 2026-12-23
 ### Added
 - Aplicación de escritorio Tauri v2 para Windows y Linux.
