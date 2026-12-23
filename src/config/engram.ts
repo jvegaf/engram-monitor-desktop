@@ -1,7 +1,7 @@
 import { isTauri } from '@tauri-apps/api/core';
 import { fetch as tauriFetch } from '@tauri-apps/plugin-http';
 import axios from 'axios';
-import { resolveEngramTransport } from './engram-transport.ts';
+import { buildEngramClientOptions, resolveEngramTransport } from './engram-transport.ts';
 
 const transport = resolveEngramTransport({
   isTauri: isTauri(),
@@ -11,10 +11,9 @@ const transport = resolveEngramTransport({
 // Inside the packaged app the webview's CORS rules do not apply to the Tauri
 // HTTP plugin: route the same axios instance through the Rust-side fetch.
 export const engramApi = axios.create({
-  baseURL: transport.baseURL,
+  ...buildEngramClientOptions(transport, tauriFetch),
   timeout: 8000,
   headers: {
     'Content-Type': 'application/json'
-  },
-  ...(transport.nativeFetch ? { adapter: 'fetch', env: { fetch: tauriFetch } } : {})
+  }
 });

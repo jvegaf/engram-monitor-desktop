@@ -83,6 +83,7 @@ jobs:
             libayatana-appindicator3-dev \
             librsvg2-dev
 
+      # pnpm-lock.yaml is gitignored, so a clean checkout has no lockfile to freeze against.
       - name: Install dependencies
         run: pnpm install --no-frozen-lockfile
 
