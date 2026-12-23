@@ -58,7 +58,7 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version-file: .nvmrc
-          cache: pnpm
+          # caching disabled: pnpm-lock.yaml is gitignored, so setup-node has no lockfile to hash on a clean checkout
 
       - name: Install Rust toolchain
         uses: dtolnay/rust-toolchain@stable
