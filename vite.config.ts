@@ -6,6 +6,9 @@ import svgr from 'vite-plugin-svgr';
 
 export default defineConfig({
   server: {
+    watch: {
+      ignored: ['**/src-tauri/**']
+    },
     proxy: {
       '/engram-api': {
         target: 'http://127.0.0.1:7437',

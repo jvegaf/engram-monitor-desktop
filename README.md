@@ -29,6 +29,7 @@ A single-page dashboard for monitoring and exploring observations stored by the 
     <li><a href="#prerequisites">Prerequisites</a></li>
     <li><a href="#installation">Installation</a></li>
     <li><a href="#scripts">Scripts</a></li>
+    <li><a href="#desktop-app">Desktop App</a></li>
     <li><a href="#architecture">Architecture</a></li>
     <li><a href="#features">Features</a></li>
     <li><a href="#contact">Contact</a></li>
@@ -144,6 +145,40 @@ The app will be available at `http://localhost:5173`.
 | `pnpm reinstall` | Clean all deps/dist and reinstall from scratch |
 | `pnpm biome-all` | Run Biome linter + formatter across the entire project |
 | `pnpm pre-commit` | Run staged Biome check + `tsc` + `git add -A` (runs via Lefthook) |
+
+</div>
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
+
+---
+
+## Desktop App
+
+<div id="desktop-app">
+
+The web app is also packaged as a Tauri v2 desktop application for Windows and Linux. The desktop shell is a pure client: it connects to the Engram server you already run on `http://127.0.0.1:7437` and never starts or bundles it.
+
+**Requirements**
+
+- **Rust** toolchain (stable, via [rustup](https://rustup.rs/))
+- **Linux only:** `webkit2gtk-4.1`, `libsoup-3.0`, and the usual Tauri build dependencies (`build-essential`, `libssl-dev`, `libayatana-appindicator3-dev`, `librsvg2-dev`, `libxdo-dev`)
+- A running **Engram** server on `http://127.0.0.1:7437`
+
+**Commands**
+
+| Command | Description |
+|---|---|
+| `pnpm desktop:dev` | Start the desktop app in development mode with hot reload |
+| `pnpm desktop:build` | Build the desktop bundles for the current platform |
+
+**Artifacts** (`src-tauri/target/release/`)
+
+| Platform | Artifacts |
+|---|---|
+| Windows | NSIS installer (`bundle/nsis/*.exe`) and portable executable (`engram-monitor.exe`) |
+| Linux | AppImage (`bundle/appimage/*.AppImage`) and pacman source package (`bundle/pacman/*.tar.gz` with `PKGBUILD` and `.SRCINFO`, `pkgname` `engram-monitor-bin`, for AUR publication; build it with `makepkg`) |
+
+A Flatpak package is future work and is not produced yet.
 
 </div>
 

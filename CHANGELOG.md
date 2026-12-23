@@ -4,8 +4,14 @@ Todos los cambios importantes de este proyecto se documentan aquí.
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-23
 ### Added
+- Aplicación de escritorio Tauri v2 para Windows y Linux.
 - Licencia MIT (`LICENSE`) y campo `license` en `package.json`.
+
+### Changed
+- Política de transporte alineada con la capacidad HTTP.
+- Workflows de CI para el build de escritorio, la publicación de releases y los pull requests.
 
 ### Fixed
 - Los enlaces a Engram apuntan ahora al repositorio upstream (`Gentleman-Programming/engram`) en vez del fork personal, incluida la ruta de instalación (`.../engram/v2/cmd/engram@latest`).

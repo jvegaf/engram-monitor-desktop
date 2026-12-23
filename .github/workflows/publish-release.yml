@@ -14,20 +14,20 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7.0.1
         with:
           fetch-depth: 1
 
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7.2.0
         with:
-          node-version: 20
+          node-version-file: .nvmrc
 
       - name: Generate release notes from changelog
         run: node scripts/release/generate-release-notes.mjs "${GITHUB_REF_NAME}" > release-notes.md
 
       - name: Publish GitHub Release
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3.1.0
         with:
           tag_name: ${{ github.ref_name }}
           name: ${{ github.event.repository.name }} ${{ github.ref_name }}

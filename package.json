@@ -1,7 +1,7 @@
 {
   "name": "engram-monitor",
   "private": false,
-  "version": "1.0.0",
+  "version": "1.1.0",
   "license": "MIT",
   "type": "module",
   "scripts": {
@@ -9,7 +9,10 @@
     "dev:vite": "wait-on http://127.0.0.1:7437/health && vite",
     "dev": "concurrently --kill-others-on-fail -n engram,vite -c blue,green \"npm run dev:engram\" \"npm run dev:vite\"",
     "build": "tsc && vite build",
-    "test": "node --experimental-strip-types --test src/utils/helpers/time.test.ts",
+    "test": "node --experimental-strip-types --test src/utils/helpers/time.test.ts src/config/engram-transport.test.ts",
+    "tauri": "tauri",
+    "desktop:dev": "tauri dev",
+    "desktop:build": "tauri build",
     "preview": "vite preview",
     "optimize": "vite optimize",
     "analyze": "vite build --mode production --reportCompressedSize",
@@ -27,6 +30,8 @@
     "@fontsource/geist": "^5.2.8",
     "@fontsource/geist-mono": "^5.2.7",
     "@tanstack/react-query": "5.99.0",
+    "@tauri-apps/api": "2.13.0",
+    "@tauri-apps/plugin-http": "2.10.0",
     "axios": "1.15.0",
     "clsx": "2.1.1",
     "lucide-react": "^1.8.0",
@@ -43,6 +48,7 @@
   "devDependencies": {
     "@biomejs/biome": "2.4.11",
     "@tailwindcss/vite": "4.2.2",
+    "@tauri-apps/cli": "2.13.1",
     "@types/node": "25.6.0",
     "@types/react": "19.2.14",
     "@types/react-dom": "19.2.3",

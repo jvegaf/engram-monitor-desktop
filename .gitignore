@@ -29,6 +29,7 @@ dist-ssr
 package-lock.json
 pnpm-lock.yaml
 *-workspace.yaml
+!pnpm-workspace.yaml
 
 *storybook.log
 
@@ -41,3 +42,7 @@ pnpm-lock.yaml
 # Agent registry / local orchestration cache
 .atl/
 skills/
+
+# Tauri build artifacts
+src-tauri/target
+src-tauri/gen
