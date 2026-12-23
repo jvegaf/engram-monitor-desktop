@@ -41,3 +41,7 @@ pnpm-lock.yaml
 # Agent registry / local orchestration cache
 .atl/
 skills/
+
+# Tauri build artifacts
+src-tauri/target
+src-tauri/gen
