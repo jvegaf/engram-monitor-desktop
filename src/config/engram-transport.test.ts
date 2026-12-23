@@ -28,12 +28,52 @@ test('absolute http(s) envUrl wins outside Tauri', () => {
 });
 
 test('inside Tauri the base URL is always the allowed Engram origin', () => {
-  for (const envUrl of [undefined, 'http://10.0.0.5:7437', 'https://engram.example.com', '/engram-api', '']) {
+  const cases: [string | undefined, string | undefined][] = [
+    [undefined, undefined],
+    ['http://10.0.0.5:7437', 'http://10.0.0.5:7437'],
+    ['https://engram.example.com', 'https://engram.example.com'],
+    ['/engram-api', undefined],
+    ['', undefined]
+  ];
+
+  for (const [envUrl, ignoredUrl] of cases) {
     assert.deepEqual(resolveEngramTransport({ isTauri: true, envUrl }), {
       baseURL: ENGRAM_ORIGIN,
-      nativeFetch: true
+      nativeFetch: true,
+      ...(ignoredUrl === undefined ? {} : { ignoredUrl })
     });
   }
+});
+
+test('inside Tauri a non-allowed absolute envUrl is reported as ignored', () => {
+  for (const envUrl of ['http://10.0.0.5:7437', 'https://engram.example.com']) {
+    assert.deepEqual(resolveEngramTransport({ isTauri: true, envUrl }), {
+      baseURL: ENGRAM_ORIGIN,
+      nativeFetch: true,
+      ignoredUrl: envUrl
+    });
+  }
+});
+
+test('inside Tauri an absolute envUrl equal to the allowed origin is not reported as ignored', () => {
+  assert.deepEqual(resolveEngramTransport({ isTauri: true, envUrl: ENGRAM_ORIGIN }), {
+    baseURL: ENGRAM_ORIGIN,
+    nativeFetch: true
+  });
+});
+
+test('inside Tauri a relative envUrl is not reported as ignored', () => {
+  assert.deepEqual(resolveEngramTransport({ isTauri: true, envUrl: '/engram-api' }), {
+    baseURL: ENGRAM_ORIGIN,
+    nativeFetch: true
+  });
+});
+
+test('outside Tauri an absolute envUrl is not reported as ignored', () => {
+  assert.deepEqual(resolveEngramTransport({ isTauri: false, envUrl: 'https://engram.example.com' }), {
+    baseURL: 'https://engram.example.com',
+    nativeFetch: false
+  });
 });
 
 test('relative envUrl is kept outside Tauri so the Vite proxy handles it', () => {

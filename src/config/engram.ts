@@ -8,6 +8,13 @@ const transport = resolveEngramTransport({
   envUrl: import.meta.env.VITE_ENGRAM_URL
 });
 
+if (transport.ignoredUrl !== undefined) {
+  console.warn(
+    `Ignoring VITE_ENGRAM_URL "${transport.ignoredUrl}": using ${transport.baseURL} instead. ` +
+      'The desktop HTTP capability only authorizes the local Engram server.'
+  );
+}
+
 // Inside the packaged app the webview's CORS rules do not apply to the Tauri
 // HTTP plugin: route the same axios instance through the Rust-side fetch.
 export const engramApi = axios.create({

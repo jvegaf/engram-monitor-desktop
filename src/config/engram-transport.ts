@@ -1,4 +1,4 @@
-import { DEFAULT_ENGRAM_URL, ENGRAM_ORIGIN } from './engram-origins.ts';
+import { DEFAULT_ENGRAM_URL, ENGRAM_ORIGIN, isAllowedEngramOrigin } from './engram-origins.ts';
 
 export { DEFAULT_ENGRAM_URL } from './engram-origins.ts';
 
@@ -10,6 +10,7 @@ export interface EngramTransportInput {
 export interface EngramTransport {
   baseURL: string;
   nativeFetch: boolean;
+  ignoredUrl?: string;
 }
 
 export type EngramFetch = (input: URL | Request | string, init?: RequestInit) => Promise<Response>;
@@ -33,7 +34,14 @@ export function resolveEngramTransport({ isTauri, envUrl }: EngramTransportInput
   // The Tauri capability only allows ENGRAM_ORIGIN, so a remote or relative
   // VITE_ENGRAM_URL must not appear supported inside the packaged app.
   if (isTauri) {
-    return { baseURL: ENGRAM_ORIGIN, nativeFetch };
+    const ignoredUrl =
+      envUrl !== undefined && isAbsoluteHttpUrl(envUrl) && !isAllowedEngramOrigin(envUrl) ? envUrl : undefined;
+
+    return {
+      baseURL: ENGRAM_ORIGIN,
+      nativeFetch,
+      ...(ignoredUrl === undefined ? {} : { ignoredUrl })
+    };
   }
 
   // An empty VITE_ENGRAM_URL means "unset": axios would resolve an empty
