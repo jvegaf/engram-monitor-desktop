@@ -58,7 +58,6 @@ jobs:
         uses: actions/setup-node@v7.2.0
         with:
           node-version-file: .nvmrc
-          # caching disabled: pnpm-lock.yaml is gitignored, so setup-node has no lockfile to hash on a clean checkout
 
       - name: Install Rust toolchain
         uses: dtolnay/rust-toolchain@stable
@@ -83,9 +82,8 @@ jobs:
             libayatana-appindicator3-dev \
             librsvg2-dev
 
-      # pnpm-lock.yaml is gitignored, so a clean checkout has no lockfile to freeze against.
       - name: Install dependencies
-        run: pnpm install --no-frozen-lockfile
+        run: pnpm install --frozen-lockfile
 
       - name: Build desktop bundles
         uses: tauri-apps/tauri-action@v1.0.1
