@@ -4,6 +4,10 @@ Todos los cambios importantes de este proyecto se documentan aquí.
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-26
+### Added
+- Auto-updater de escritorio (Tauri updater) con comprobación al inicio, banner de actualización e instalación con reinicio, y artefactos firmados (`latest.json`) en las releases.
+
 ## [1.1.1] - 2026-12-23
 ### Changed
 - El lockfile de pnpm (`pnpm-lock.yaml`) ahora se versiona y CI instala con `--frozen-lockfile`, logrando una resolución de dependencias reproducible.
