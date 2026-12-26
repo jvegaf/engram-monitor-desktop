@@ -97,6 +97,19 @@ jobs:
         with:
           args: --bundles ${{ matrix.bundles }} ${{ !startsWith(github.ref, 'refs/tags/v') && '--config {"bundle":{"createUpdaterArtifacts":false}}' || '' }}
 
+      - name: Create signed updater archives
+        if: runner.os == 'Linux'
+        shell: bash
+        env:
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
+        run: |
+          appimage="src-tauri/target/release/bundle/appimage/Engram Monitor_${GITHUB_REF_NAME#v}_amd64.AppImage"
+          if [ -f "$appimage" ]; then
+            tar -czf "${appimage}.tar.gz" -C "$(dirname "$appimage")" "$(basename "$appimage")"
+            pnpm exec tauri signer sign --private-key "$TAURI_SIGNING_PRIVATE_KEY" "${appimage}.tar.gz" > "${appimage}.tar.gz.sig"
+          fi
+
       - name: Upload bundles
         uses: actions/upload-artifact@v7.0.2
         with:
