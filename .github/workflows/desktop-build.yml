@@ -35,13 +35,18 @@ jobs:
             bundles: nsis
             artifacts: |
               src-tauri/target/release/bundle/nsis/*
+              !src-tauri/target/release/bundle/nsis/*.exe
               src-tauri/target/release/*.exe
           - name: linux-appimage-pacman
             os: ubuntu-22.04
             bundles: appimage,pacman
             artifacts: |
-              src-tauri/target/release/bundle/appimage/*
-              src-tauri/target/release/bundle/pacman/*
+              src-tauri/target/release/bundle/appimage/Engram Monitor_*.AppImage
+              src-tauri/target/release/bundle/appimage/Engram Monitor_*.AppImage.sig
+              src-tauri/target/release/bundle/appimage/Engram Monitor_*.AppImage.tar.gz
+              src-tauri/target/release/bundle/appimage/Engram Monitor_*.AppImage.tar.gz.sig
+              src-tauri/target/release/bundle/pacman/Engram Monitor_*.tar.gz
+              src-tauri/target/release/bundle/pacman/PKGBUILD
               src-tauri/target/release/bundle/pacman/.SRCINFO
 
     steps:
