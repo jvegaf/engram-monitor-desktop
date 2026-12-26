@@ -136,8 +136,51 @@ jobs:
           tag="${GITHUB_REF_NAME}"
           gh release view "$tag" >/dev/null 2>&1 || gh release create "$tag" --verify-tag --title "$tag" --generate-notes || true
 
-          # Merge per-platform updater manifests into a single latest.json.
           mapfile -t manifests < <(find artifacts -type f -name 'latest.json' | sort)
+
+          # tauri-action skips manifest generation when no tagName is passed,
+          # so build latest.json from the signed updater artifacts of this tag.
+          if [ "${#manifests[@]}" -eq 0 ]; then
+            node -e '
+              const fs = require("fs");
+              const path = require("path");
+              const tag = process.env.GITHUB_REF_NAME;
+              const repo = process.env.GITHUB_REPOSITORY;
+              const base = `https://github.com/${repo}/releases/download/${tag}`;
+              const dir = "artifacts";
+              const platforms = {};
+              const add = (rel, uri) => {
+                if (!fs.existsSync(path.join(dir, rel))) return;
+                const sig = fs.readFileSync(path.join(dir, `${rel}.sig`), "utf8").trim();
+                const url = `${base}/${path.basename(rel)}`;
+                const entry = { signature: sig, url };
+                if (rel.endsWith(".AppImage.tar.gz")) {
+                  platforms.linux = { ...(platforms.linux || {}), x86_64: entry };
+                } else if (rel.endsWith(".nsis.zip")) {
+                  platforms.windows = { ...(platforms.windows || {}), x86_64: entry };
+                }
+              };
+              const walk = (d) => {
+                for (const e of fs.readdirSync(d, { withFileTypes: true })) {
+                  const p = path.join(d, e.name);
+                  if (e.isDirectory()) walk(p);
+                  else if (e.name.endsWith(".sig")) add(path.relative(dir, p.slice(0, -4)), "");
+                }
+              };
+              walk(dir);
+              if (Object.keys(platforms).length === 0) {
+                console.error("no updater signatures found for latest.json");
+                process.exit(1);
+              }
+              fs.writeFileSync(path.join(dir, "latest.json"), JSON.stringify({
+                version: tag.replace(/^v/, ""),
+                notes: `Release ${tag}`,
+                pub_date: new Date().toISOString(),
+                platforms,
+              }, null, 2));
+              console.log("generated latest.json for platforms:", Object.keys(platforms).join(", "));
+            '
+          # Merge per-platform updater manifests into a single latest.json.
           if [ "${#manifests[@]}" -gt 1 ]; then
             node -e '
               const fs = require("fs");
