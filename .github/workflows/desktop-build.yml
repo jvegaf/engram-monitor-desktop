@@ -178,6 +178,8 @@ jobs:
               }, null, 2));
               console.log("generated latest.json for platforms:", Object.keys(platforms).join(", "));
             '
+          fi
+
           # Merge per-platform updater manifests into a single latest.json.
           if [ "${#manifests[@]}" -gt 1 ]; then
             node -e '
