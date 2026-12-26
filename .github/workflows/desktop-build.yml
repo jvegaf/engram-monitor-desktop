@@ -107,7 +107,10 @@ jobs:
           appimage="src-tauri/target/release/bundle/appimage/Engram Monitor_${GITHUB_REF_NAME#v}_amd64.AppImage"
           if [ -f "$appimage" ]; then
             tar -czf "${appimage}.tar.gz" -C "$(dirname "$appimage")" "$(basename "$appimage")"
-            pnpm exec tauri signer sign --private-key "$TAURI_SIGNING_PRIVATE_KEY" "${appimage}.tar.gz" > "${appimage}.tar.gz.sig"
+            pnpm exec tauri signer sign --private-key "$TAURI_SIGNING_PRIVATE_KEY" "${appimage}.tar.gz" \
+              | sed -n 's/^Public signature:$//; /^dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSbw/q; p' \
+              > "${appimage}.tar.gz.sig.tmp"
+            mv "${appimage}.tar.gz.sig.tmp" "${appimage}.tar.gz.sig"
           fi
 
       - name: Upload bundles
