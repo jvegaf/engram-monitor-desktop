@@ -34,7 +34,7 @@
   "plugins": {
     "updater": {
       "endpoints": ["https://github.com/jvegaf/engram-monitor-desktop/releases/latest/download/latest.json"],
-      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDczMUE5OTA5QTVBQzdEMjcKUldRbmZheWxDWmthYy91Qjg3QXQzZVNTOFUrWXlhK2NlRTFJd0JLOU9KR0dkdEtMZUhkVTE3TVIK"
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDBENkY5RjEwQzMxODhFNTcKUldSWGpoakRFSjl2RGJQNVhHdUNsZEd4RVNyaGdrdzM4cS9mVjF4TGoxVHRyc3BRRHpFWmFmMzkK"
     }
   }
 }
